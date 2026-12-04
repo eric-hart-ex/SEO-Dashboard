@@ -1,5 +1,21 @@
 # GSC Dashboard
 
+## Windows 一键本地部署（Eric Hart Fork）
+
+> 本项目包含 Next.js 前端和 Flask 后端，不能直接使用 GitHub Pages 完整运行。先在自己的 Windows 电脑上使用，不要将 OAuth 凭据或 API Key 上传公开仓库。
+
+1. 安装 [Node.js LTS](https://nodejs.org/) 与 [Python 3.11](https://www.python.org/downloads/)。安装后重新打开终端。
+2. 在 GitHub 仓库点击 **Code → Download ZIP**，解压到如 `D:\\GitHub\\SEO-Dashboard` 的文件夹（也可用 GitHub Desktop Clone）。
+3. 双击 `setup-windows.bat`，自动创建 `.venv` 并安装 Python / npm 依赖。首次安装需要网络。
+4. 安装成功后，双击 `start-windows.bat`，保留弹出的两个终端窗口。
+5. 打开 `http://localhost:3000` 查看前端；`http://localhost:5001/api/status` 检查后端。
+6. 前端正常后，再到 Settings 使用自己的 GSC Google OAuth 凭据完成授权。**不要把 `client_secret.json`、`authorizedcreds.dat`、`dashboard_config.json` 或 OpenAI API Key 提交到 GitHub。**
+
+如窗口提示缺少 Node / Python，请先安装相应环境；如有安装错误，将终端错误文字留存以便排查。请勿在未增加身份验证和密钥隔离的情况下把 Flask 后台公开部署。
+
+---
+
+
 A full-featured Google Search Console analytics dashboard built with Next.js and a Flask backend. Provides traffic analysis, keyword insights, URL inspection, sitemap management, and AI-powered analysis.
 
 ![Next.js](https://img.shields.io/badge/Next.js-15.3-black)
