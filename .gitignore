@@ -86,3 +86,7 @@ logs/
 *.tmp
 *.temp
 .cache/
+
+# Local OAuth secrets kept inside an extracted ZIP directory
+GSC-Private/
+**/GSC-Private/
