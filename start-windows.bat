@@ -13,8 +13,8 @@ if not exist "node_modules\next\dist\bin\next" (
   exit /b 1
 )
 echo Opening backend and frontend in two terminal windows...
-start "GSC Backend - localhost 5001" cmd /k "cd /d ""%~dp0"" && "".venv\Scripts\python.exe"" backend_api.py"
-start "GSC Frontend - localhost 3000" cmd /k "cd /d ""%~dp0"" && npm run dev"
+start "GSC Backend - localhost 5001" /D "%~dp0" cmd /k ".venv\Scripts\python.exe backend_api.py"
+start "GSC Frontend - localhost 3000" /D "%~dp0" cmd /k "npm run dev"
 echo.
 echo When both terminals are running, open: http://localhost:3000
 echo Backend check: http://localhost:5001/api/status
