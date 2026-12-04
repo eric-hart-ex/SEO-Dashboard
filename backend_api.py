@@ -220,17 +220,27 @@ def authorize_creds(creds_path, authorized_creds_path='authorizedcreds.dat'):
         return None
 
 def get_verified_sites(webmasters_service):
-    """Get list of verified sites from Google Search Console"""
+    """Return accessible URL-prefix and sc-domain properties from Search Console."""
     try:
         site_list = webmasters_service.sites().list().execute()
-        
-        verified_sites_urls = [s['siteUrl'] for s in site_list['siteEntry']
-                              if s['permissionLevel'] != 'siteUnverifiedUser'
-                              and s['siteUrl'][:4] == 'http']
-        
+        entries = site_list.get('siteEntry', [])
+        verified_sites_urls = []
+        for site in entries:
+            url = site.get('siteUrl', '')
+            permission = site.get('permissionLevel', '')
+            if permission == 'siteUnverifiedUser':
+                continue
+            if url.startswith(('https://', 'http://', 'sc-domain:')):
+                verified_sites_urls.append(url)
+
+        # Keep distinct properties and the exact identifiers required by the API.
+        verified_sites_urls = list(dict.fromkeys(verified_sites_urls))
+        domain_count = sum(url.startswith('sc-domain:') for url in verified_sites_urls)
+        print(f"GSC API returned {len(entries)} properties; "
+              f"{len(verified_sites_urls)} accessible, including {domain_count} domain properties.")
         return verified_sites_urls
     except Exception as e:
-        print(f"Error getting verified sites: {str(e)}")
+        print(f"Error getting GSC site list ({type(e).__name__}): {e}")
         return []
 
 def get_data(webmasters_service, site, start_date, end_date, dimensions=None, search_type="web", 
